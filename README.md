@@ -1,5 +1,7 @@
 # Embedded ZK Curves (`Jubjub`, `Bandersnatch`, `BabyJubjub`) — Constant-Time Scalar Field Addition Chains
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25050189.svg)](https://doi.org/10.5281/zenodo.25050189)
+
 Author: **VerifyHash** (<https://verifyhash.com>)  
 Date: 2026
 
@@ -40,6 +42,10 @@ python3 verify.py
 ```
 
 Checks all 6 `.acc` schedules and explicit `_steps.txt` chains from `{1}`, exact `(S, M)` counts, peak live registers, and 100 random modular exponentiations per chain (`600/600` total) with zero external dependencies.
+
+## Cite
+
+VerifyHash (2026). *Jubjub, Bandersnatch and BabyJubjub: constant-time addition chains for scalar-field inversion and square root.* Zenodo. <https://doi.org/10.5281/zenodo.25050189>
 
 ## License
 

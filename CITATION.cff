@@ -9,6 +9,7 @@ version: "1.0.0"
 date-released: "2026-12-10"
 license: MIT
 repository-code: "https://github.com/verifyhash/jubjub-bandersnatch-addition-chains"
+doi: "10.5281/zenodo.25050189"
 url: "https://verifyhash.com/research/jubjub-bandersnatch-addition-chains/"
 abstract: "Six constant-time addition chains for scalar-field inversion and square root on Jubjub, Bandersnatch and BabyJubjub; Jubjub inversion 11 operations shorter than zkcrypto/jubjub; with a zero-dependency Python verifier."
 keywords:
