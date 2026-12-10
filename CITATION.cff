@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use these addition chains, please cite them as below."
+title: "Jubjub, Bandersnatch and BabyJubjub: constant-time addition chains for scalar-field inversion and square root"
+type: software
+authors:
+  - name: "VerifyHash"
+    website: "https://verifyhash.com"
+version: "1.0.0"
+date-released: "2026-12-10"
+license: MIT
+repository-code: "https://github.com/verifyhash/jubjub-bandersnatch-addition-chains"
+url: "https://verifyhash.com/research/jubjub-bandersnatch-addition-chains/"
+abstract: "Six constant-time addition chains for scalar-field inversion and square root on Jubjub, Bandersnatch and BabyJubjub; Jubjub inversion 11 operations shorter than zkcrypto/jubjub; with a zero-dependency Python verifier."
+keywords:
+  - addition chain
+  - Jubjub
+  - Bandersnatch
+  - BabyJubjub
+  - square root
+  - Fermat inversion
+  - constant-time
+  - zk-SNARK
+  - elliptic curve cryptography

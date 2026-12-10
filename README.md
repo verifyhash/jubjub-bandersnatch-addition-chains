@@ -1,0 +1,46 @@
+# Embedded ZK Curves (`Jubjub`, `Bandersnatch`, `BabyJubjub`) — Constant-Time Scalar Field Addition Chains
+
+Author: **VerifyHash** (<https://verifyhash.com>)  
+Date: 2026
+
+Verified, constant-time addition chains for scalar-field (`Fr`) inversion and square root across the three flagship SNARK-friendly embedded twisted Edwards curves:
+- **Jubjub** (**Zcash Sapling**, `zkcrypto/jubjub`) — base field is `BLS12-381 Fr`
+- **Bandersnatch** (**Ethereum Verkle Trees / EIP-6800**, `arkworks`, `gnark-crypto`) — base field is `BLS12-381 Fr`
+- **BabyJubjub** (**EIP-2494**, Circom `circomlib`) — base field is `BN254 Fr`
+
+*(Note: Optimized base-field chains for `BLS12-381 Fr` and `BN254 Fr` are published in [`verifyhash/bls12-381-addition-chains`](https://github.com/verifyhash/bls12-381-addition-chains) and [`verifyhash/bn254-addition-chains`](https://github.com/verifyhash/bn254-addition-chains).)*
+
+## Summary & Comparison vs Live Production Code
+
+Jubjub baselines are counted from [`zkcrypto/jubjub` `src/fr.rs`](https://github.com/zkcrypto/jubjub/blob/0cabeca668d89f9e8edbb3cbccdefeffdf21f651/src/fr.rs) (commit `0cabeca`): `Fr::invert` is a fixed addition chain (`302 = 248S + 54M`), and `Fr::sqrt` calls the generic square-and-multiply `pow_vartime` with `(r + 1)/4` (`256S + 115M`). For Bandersnatch and BabyJubjub plain binary exponentiation is shown for reference only.
+
+| Operation | Chain File | **Ops (`S + M`)** | `0.80S+M` | `0.92S+M` | Regs | Upstream Baseline | Margin |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
+| Jubjub Fr inv (r-2) | `jubjub_fr_inv_250s_41m.acc` | **`291` (`250S + 41M`)** | `241.00` | `271.00` | 11 | zkcrypto/jubjub `302` (`248S+54M`) | **`-11` ops (`+2S`, `-13M`, `-11.40M` @ 0.80)** |
+| Jubjub Fr sqrt (r+1)/4 | `jubjub_fr_sqrt_247s_42m.acc` | **`289` (`247S + 42M`)** | `239.60` | `269.24` | 11 | zkcrypto/jubjub `371` (`256S+115M`, pow_vartime) | **`-82` ops (`-9S`, `-73M`)** |
+| Bandersnatch Fr inv (r-2) | `bandersnatch_fr_inv_251s_42m.acc` | **`293` (`251S + 42M`)** | `242.80` | `272.92` | 10 | binary `376` (`252S+124M`) | `-83` ops vs binary |
+| Bandersnatch Fr sqrt (t-1)/2 | `bandersnatch_fr_sqrt_245s_40m.acc` | **`285` (`245S + 40M`)** | `236.00` | `265.40` | 11 | binary `365` (`246S+119M`) | `-80` ops vs binary |
+| BabyJubjub Fr inv (r-2) | `babyjubjub_fr_inv_246s_45m.acc` | **`291` (`246S + 45M`)** | `241.80` | `271.32` | 13 | binary `366` (`250S+116M`) | `-75` ops vs binary |
+| BabyJubjub Fr sqrt (t-1)/2 | `babyjubjub_fr_sqrt_242s_42m.acc` | **`284` (`242S + 42M`)** | `235.60` | `264.64` | 13 | binary `357` (`245S+112M`) | `-73` ops vs binary |
+
+None of these chains is proved optimal.
+
+## Scalar Field Orders
+
+```text
+Jubjub Fr       (252-bit): 0x0e7db4ea6533afa906673b0101343b00a6682093ccc81082d0970e5ed6f72cb7
+Bandersnatch Fr (253-bit): 13108968793781547619861935127046491459309155893440570251786403306729687672801
+BabyJubjub Fr   (251-bit): 2736030358979909402780800718157159386076813972158567259200215660948447373041
+```
+
+## Quick Verification
+
+```bash
+python3 verify.py
+```
+
+Checks all 6 `.acc` schedules and explicit `_steps.txt` chains from `{1}`, exact `(S, M)` counts, peak live registers, and 100 random modular exponentiations per chain (`600/600` total) with zero external dependencies.
+
+## License
+
+MIT License — free for use in cryptographic libraries with attribution.

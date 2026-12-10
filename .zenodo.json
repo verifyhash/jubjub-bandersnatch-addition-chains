@@ -1,0 +1,35 @@
+{
+  "title": "Jubjub, Bandersnatch and BabyJubjub: constant-time addition chains for scalar-field inversion and square root",
+  "upload_type": "software",
+  "description": "<p>Constant-time addition chains for scalar-field (Fr) inversion and square root on three embedded twisted Edwards curves: Jubjub (r = 0x0e7db4ea6533afa906673b0101343b00a6682093ccc81082d0970e5ed6f72cb7), Bandersnatch (r = 13108968793781547619861935127046491459309155893440570251786403306729687672801) and BabyJubjub (r = 2736030358979909402780800718157159386076813972158567259200215660948447373041).</p><p>Jubjub, against zkcrypto/jubjub (commit 0cabeca): inversion r-2 291 = 250 S + 41 M (Fr::invert chain 302 = 248 S + 54 M); square root (r+1)/4 289 = 247 S + 42 M (Fr::sqrt uses generic pow_vartime, 256 S + 115 M). Bandersnatch: inversion 293 = 251 S + 42 M, square root (t-1)/2 285 = 245 S + 40 M. BabyJubjub: inversion 291 = 246 S + 45 M, square root (t-1)/2 284 = 242 S + 42 M. None of these lengths is proved optimal.</p><p>Contents: each chain in addchain-style notation (.acc), as an explicit step index list (*_steps.txt), and a zero-dependency Python verifier (verify.py) that rebuilds every chain from 1, checks operation counts, final exponents and peak live registers, and runs 100 modular checks per chain.</p>",
+  "creators": [
+    {
+      "name": "VerifyHash"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "addition chain",
+    "Jubjub",
+    "Bandersnatch",
+    "BabyJubjub",
+    "square root",
+    "Fermat inversion",
+    "constant-time",
+    "zk-SNARK",
+    "elliptic curve cryptography"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://verifyhash.com/research/jubjub-bandersnatch-addition-chains/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/zkcrypto/jubjub/tree/0cabeca668d89f9e8edbb3cbccdefeffdf21f651",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "version": "1.0.0"
+}
