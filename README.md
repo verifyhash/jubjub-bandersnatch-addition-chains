@@ -14,16 +14,16 @@ Verified, constant-time addition chains for scalar-field (`Fr`) inversion and sq
 
 ## Summary & Comparison vs Live Production Code
 
-Jubjub baselines are counted from [`zkcrypto/jubjub` `src/fr.rs`](https://github.com/zkcrypto/jubjub/blob/0cabeca668d89f9e8edbb3cbccdefeffdf21f651/src/fr.rs) (commit `0cabeca`): `Fr::invert` is a fixed addition chain (`302 = 248S + 54M`), and `Fr::sqrt` calls the generic square-and-multiply `pow_vartime` with `(r + 1)/4` (`256S + 115M`). For Bandersnatch and BabyJubjub plain binary exponentiation is shown for reference only.
+Jubjub baselines are counted from [`zkcrypto/jubjub` `src/fr.rs`](https://github.com/zkcrypto/jubjub/blob/0cabeca668d89f9e8edbb3cbccdefeffdf21f651/src/fr.rs) (commit `0cabeca`): `Fr::invert` is a fixed addition chain (`302 = 248S + 54M`), and `Fr::sqrt` calls the generic square-and-multiply `pow_vartime` with `(r + 1)/4` (`256S + 115M`). For Bandersnatch and BabyJubjub, which have no fixed chain in these libraries, the baseline is [`mmcloughlin/addchain`](https://github.com/mmcloughlin/addchain) v0.4.0 run on the same exponent (plain binary exponentiation in brackets).
 
 | Operation | Chain File | **Ops (`S + M`)** | `0.80S+M` | `0.92S+M` | Regs | Upstream Baseline | Margin |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
 | Jubjub Fr inv (r-2) | `jubjub_fr_inv_250s_41m.acc` | **`291` (`250S + 41M`)** | `241.00` | `271.00` | 11 | zkcrypto/jubjub `302` (`248S+54M`) | **`-11` ops (`+2S`, `-13M`, `-11.40M` @ 0.80)** |
 | Jubjub Fr sqrt (r+1)/4 | `jubjub_fr_sqrt_247s_42m.acc` | **`289` (`247S + 42M`)** | `239.60` | `269.24` | 11 | zkcrypto/jubjub `371` (`256S+115M`, pow_vartime) | **`-82` ops (`-9S`, `-73M`)** |
-| Bandersnatch Fr inv (r-2) | `bandersnatch_fr_inv_251s_42m.acc` | **`293` (`251S + 42M`)** | `242.80` | `272.92` | 10 | binary `376` (`252S+124M`) | `-83` ops vs binary |
-| Bandersnatch Fr sqrt (t-1)/2 | `bandersnatch_fr_sqrt_245s_40m.acc` | **`285` (`245S + 40M`)** | `236.00` | `265.40` | 11 | binary `365` (`246S+119M`) | `-80` ops vs binary |
-| BabyJubjub Fr inv (r-2) | `babyjubjub_fr_inv_246s_45m.acc` | **`291` (`246S + 45M`)** | `241.80` | `271.32` | 13 | binary `366` (`250S+116M`) | `-75` ops vs binary |
-| BabyJubjub Fr sqrt (t-1)/2 | `babyjubjub_fr_sqrt_242s_42m.acc` | **`284` (`242S + 42M`)** | `235.60` | `264.64` | 13 | binary `357` (`245S+112M`) | `-73` ops vs binary |
+| Bandersnatch Fr inv (r-2) | `bandersnatch_fr_inv_251s_42m.acc` | **`293` (`251S + 42M`)** | `242.80` | `272.92` | 10 | addchain `302` (`248S+54M`) · binary `376` | `-9` vs addchain (`+3S, -12M`) |
+| Bandersnatch Fr sqrt (t-1)/2 | `bandersnatch_fr_sqrt_245s_40m.acc` | **`285` (`245S + 40M`)** | `236.00` | `265.40` | 11 | addchain `296` (`241S+55M`) · binary `365` | `-11` vs addchain (`+4S, -15M`) |
+| BabyJubjub Fr inv (r-2) | `babyjubjub_fr_inv_246s_45m.acc` | **`291` (`246S + 45M`)** | `241.80` | `271.32` | 13 | addchain `301` (`245S+56M`) · binary `366` | `-10` vs addchain (`+1S, -11M`) |
+| BabyJubjub Fr sqrt (t-1)/2 | `babyjubjub_fr_sqrt_242s_42m.acc` | **`284` (`242S + 42M`)** | `235.60` | `264.64` | 13 | addchain `295` (`240S+55M`) · binary `357` | `-11` vs addchain (`+2S, -13M`) |
 
 None of these chains is proved optimal.
 
